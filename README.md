@@ -2,6 +2,17 @@
 
 A small mobile-first React + Vite workout logger designed to feel good on iPhone and work as an installable PWA.
 
+## Live deployment
+
+- Vercel project: `gym`
+- Live app: [https://gym-szwarcdani-6693s-projects.vercel.app](https://gym-szwarcdani-6693s-projects.vercel.app)
+
+## Deployment notes
+
+- This project is linked to Vercel locally through `.vercel/project.json`.
+- GitHub source repo: `https://github.com/daniszwarc/gym`
+- If you want automatic GitHub-triggered Vercel deploys, make sure your Vercel account has the GitHub login connection enabled. The first deploy was created directly from the CLI.
+
 ## Run locally
 
 1. Install dependencies:
@@ -49,6 +60,6 @@ If you want multi-device sync and auth:
 
 1. Copy `.env.example` to `.env.local`.
 2. Fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-3. In Supabase SQL editor, run [supabase/schema.sql](/Users/daniszwarc/Desktop/Codex/0%20-%20First/supabase/schema.sql).
+3. In Supabase SQL editor, run `supabase/schema.sql`.
 4. Restart the dev server.
 5. Use the `History` screen to sign in with a magic link and upload or download your data.
