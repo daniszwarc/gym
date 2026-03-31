@@ -8,6 +8,7 @@ import { getWorkoutPrSummary, getWorkoutSummary } from '../lib/stats';
 export default function DashboardPage({
   activeWorkout,
   allWorkouts,
+  isStandalone,
   onOpenInstallHelp,
   onOpenHistory,
   onOpenWorkout,
@@ -23,7 +24,7 @@ export default function DashboardPage({
         eyebrow="Fitness Workout Logger"
         title="Train hard. Log fast."
         description="Track today’s work, keep your history offline, and build momentum one session at a time."
-        action={
+        action={!isStandalone ? (
           <button
             className="rounded-full border border-line px-4 py-2 text-sm text-white/70"
             onClick={onOpenInstallHelp}
@@ -31,7 +32,7 @@ export default function DashboardPage({
           >
             Install
           </button>
-        }
+        ) : null}
       />
 
       <SectionCard className="overflow-hidden bg-gradient-to-br from-panel via-panel to-ink">

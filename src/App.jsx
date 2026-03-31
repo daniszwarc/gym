@@ -1,4 +1,4 @@
-import { useMemo, useState, startTransition } from 'react';
+import { useEffect, useMemo, useState, startTransition } from 'react';
 import BottomNav from './components/layout/BottomNav';
 import DashboardPage from './pages/DashboardPage';
 import ExerciseLibraryPage from './pages/ExerciseLibraryPage';
@@ -31,9 +31,28 @@ const MAIN_SCREENS = ['dashboard', 'history', 'library', 'progress'];
 export default function App() {
   const [appState, setAppState] = useLocalStorage(APP_STORAGE_KEY, defaultAppState);
   const [screen, setScreen] = useState({ name: 'dashboard' });
-  const isStandalone =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(display-mode: standalone)').matches;
+  const [isStandalone, setIsStandalone] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const standaloneMediaQuery = window.matchMedia('(display-mode: standalone)');
+
+    const updateStandaloneState = () => {
+      setIsStandalone(
+        standaloneMediaQuery.matches || window.navigator.standalone === true
+      );
+    };
+
+    updateStandaloneState();
+    standaloneMediaQuery.addEventListener('change', updateStandaloneState);
+
+    return () => {
+      standaloneMediaQuery.removeEventListener('change', updateStandaloneState);
+    };
+  }, []);
 
   const workouts = useMemo(
     () => sortWorkoutsByDate(appState.workouts),
@@ -359,6 +378,7 @@ export default function App() {
         todayLabel={formatLongDate(new Date().toISOString())}
         activeWorkout={appState.activeWorkout}
         allWorkouts={workouts}
+        isStandalone={isStandalone}
         recentWorkouts={recentWorkouts}
         stats={dashboardStats}
         onStartWorkout={() => startWorkout()}
